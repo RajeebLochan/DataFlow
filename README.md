@@ -77,7 +77,7 @@ core/
 
 ### Step 1: Clone and Setup Environment
 ```bash
-git clone [https://github.com/RajeebLochan/DataFlow/]
+git clone https://github.com/RajeebLochan/DataFlow/
 cd core
 python -m venv venv
 source venv/bin/activate  # On Windows: venv\Scripts\activate
