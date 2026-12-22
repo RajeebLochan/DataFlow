@@ -11,6 +11,9 @@ class Notification(models.Model):
     is_seen = models.BooleanField(default=False)
 
     def save(self,*args, **kwargs):
+        # Save first, so the unseen count includes this notification and
+        # nothing is broadcast if the save fails.
+        super().save(*args, **kwargs)
         channel_layer = get_channel_layer()
         notification_objs = Notification.objects.filter(user=self.user, is_seen=False)
         data = {'count': notification_objs.count(),"current_notification": self.notifications}
@@ -22,7 +25,6 @@ class Notification(models.Model):
             }
         )
         print("Notification saved")
-        super().save(*args, **kwargs)
 
     def __str__(self):
         return f"Notification from {self.user.username}"
